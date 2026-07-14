@@ -1,76 +1,130 @@
+/* ==================================================
+   磐石團隊網站
+   第 1 段：基本設定、Header、首頁 Hero、四大分類
+================================================== */
+
+/* ===== 全域基本設定 ===== */
+
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
-  font-family:"Microsoft JhengHei",sans-serif;
+  font-family:"Microsoft JhengHei","Noto Sans TC",sans-serif;
 }
 
 :root{
   --blue:#082444;
+  --blue-light:#123b69;
   --gold:#d8b46c;
-  --gold2:#c89a3c;
-  --bg:#f5f6f8;
+  --gold-dark:#c89a3c;
+  --background:#f5f6f8;
   --white:#ffffff;
+  --text:#333333;
+  --gray:#666666;
   --shadow:0 12px 30px rgba(0,0,0,.12);
 }
 
 html{
   scroll-behavior:smooth;
+  overflow-x:hidden;
 }
 
 body{
-  background:var(--bg);
+  width:100%;
+  min-height:100vh;
+  background:var(--background);
   color:var(--blue);
+  overflow-x:hidden;
+}
+
+img{
+  display:block;
+  max-width:100%;
 }
 
 a{
+  color:inherit;
   text-decoration:none;
 }
 
+button,
+a{
+  -webkit-tap-highlight-color:transparent;
+}
+
+#featured,
+#contact{
+  scroll-margin-top:110px;
+}
+
+
+/* ==================================================
+   Header 上方導覽列
+================================================== */
+
 header{
-  height:92px;
+  width:100%;
+  min-height:92px;
+  padding:7px 65px;
   background:var(--blue);
   display:flex;
   align-items:center;
   justify-content:space-between;
-  padding:0 65px;
+  gap:28px;
+  position:relative;
+  z-index:100;
 }
 
 .brand{
   display:flex;
   align-items:center;
   gap:16px;
-  text-decoration:none;
+  flex-shrink:0;
 }
 
 .brand img{
   width:78px;
   height:78px;
   object-fit:contain;
-  background:white;
+  background:var(--white);
+}
+
+.brand div{
+  min-width:0;
 }
 
 .brand h1{
-  color:white;
+  color:var(--white);
   font-size:34px;
+  line-height:1.15;
   letter-spacing:2px;
+  white-space:nowrap;
 }
 
 .brand p{
+  margin-top:4px;
   color:var(--gold);
-  letter-spacing:4px;
   font-size:15px;
+  line-height:1.2;
+  letter-spacing:4px;
+  white-space:nowrap;
 }
 
 nav{
   display:flex;
-  gap:38px;
+  align-items:center;
+  justify-content:center;
+  gap:34px;
+  min-width:0;
 }
 
 nav a{
-  color:white;
+  color:var(--white);
   font-size:18px;
-  font-weight:bold;
+  font-weight:700;
+  line-height:1.4;
+  white-space:nowrap;
+  transition:color .25s ease;
 }
 
 nav a:hover,
@@ -78,63 +132,112 @@ nav a.active{
   color:var(--gold);
 }
 
+nav a.active{
+  border-bottom:3px solid var(--gold);
+  padding-bottom:5px;
+}
+
 .top-phone{
+  flex-shrink:0;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:14px 28px;
   background:var(--gold);
   color:var(--blue);
-  padding:14px 28px;
   border-radius:12px;
   font-size:22px;
-  font-weight:bold;
+  font-weight:700;
+  white-space:nowrap;
+  transition:
+    transform .25s ease,
+    background .25s ease;
 }
+
+.top-phone:hover{
+  transform:translateY(-3px);
+  background:#e7c77e;
+}
+
+
+/* ==================================================
+   首頁 Hero
+================================================== */
 
 .hero{
-  height:430px;
-  background:
-  linear-gradient(to right,rgba(255,255,255,.96),rgba(255,255,255,.76),rgba(255,255,255,.08)),
-  url("../images/banner.png");
-  background-size:cover;
-  background-position:center;
+  min-height:520px;
+  padding:70px 80px;
   display:flex;
   align-items:center;
-  padding-left:80px;
+  background:
+    linear-gradient(
+      to right,
+      rgba(255,255,255,.96) 0%,
+      rgba(255,255,255,.82) 38%,
+      rgba(255,255,255,.12) 72%
+    ),
+    url("../images/banner.png");
+  background-size:cover;
+  background-position:center;
 }
 
-.hero-text span{
+.hero-text{
+  width:100%;
+  max-width:780px;
+}
+
+.hero-text > span{
+  display:block;
+  color:var(--blue);
   font-size:20px;
-  font-weight:bold;
+  font-weight:700;
+  letter-spacing:1px;
 }
 
 .hero-text h2{
+  margin:18px 0;
+  color:var(--blue);
   font-size:58px;
   line-height:1.18;
-  margin:18px 0;
+  font-weight:800;
+  letter-spacing:1px;
 }
 
-.hero-text p{
+.hero-text > p{
+  margin-bottom:30px;
   color:#b98735;
-  font-size:30px;
-  font-weight:bold;
-  margin-bottom:28px;
+  font-size:26px;
+  line-height:1.7;
+  font-weight:700;
 }
 
 .hero-buttons{
   display:flex;
-  gap:18px;
   flex-wrap:wrap;
+  gap:16px;
 }
 
 .hero-buttons a{
-  color:white;
+  min-width:150px;
+  padding:16px 28px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   background:var(--blue);
-  padding:16px 30px;
+  color:var(--white);
   border-radius:12px;
-  font-size:20px;
-  font-weight:bold;
-  transition:.35s;
+  font-size:19px;
+  line-height:1.4;
+  font-weight:700;
+  text-align:center;
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease;
 }
 
 .hero-buttons a:hover{
   transform:translateY(-4px);
+  box-shadow:0 12px 25px rgba(0,0,0,.18);
 }
 
 .hero-buttons .line{
@@ -142,26 +245,36 @@ nav a.active{
 }
 
 .hero-buttons .facebook{
-  background:#1877F2;
+  background:#1877f2;
 }
 
 .hero-buttons .gold{
-  background:var(--gold2);
+  background:var(--gold-dark);
+  color:var(--blue);
 }
 
+
+/* ==================================================
+   首頁四大分類
+================================================== */
+
 .services{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  background:var(--blue);
+  width:100%;
   padding:0 60px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  background:var(--blue);
 }
 
 .services a{
-  color:white;
-  text-align:center;
+  min-width:0;
   padding:30px 20px;
+  color:var(--white);
+  text-align:center;
   border-right:1px solid rgba(255,255,255,.15);
-  transition:.3s;
+  transition:
+    background .25s ease,
+    color .25s ease;
 }
 
 .services a:last-child{
@@ -175,228 +288,351 @@ nav a.active{
 
 .services strong{
   display:block;
-  font-size:28px;
-  margin-bottom:8px;
+  font-size:27px;
+  line-height:1.45;
+  font-weight:700;
+  white-space:normal;
 }
 
 .services span{
   display:block;
-  font-size:17px;
+  margin-top:8px;
   color:var(--gold);
+  font-size:16px;
+  line-height:1.6;
+  white-space:normal;
 }
 
 .services a:hover span{
   color:var(--blue);
 }
+/* ==================================================
+   首頁推薦案場
+================================================== */
 
 .featured{
+  width:100%;
   padding:70px 65px;
   text-align:center;
-  background:linear-gradient(180deg,#ffffff 0%,#fbf8f2 45%,#f4e6c4 100%);
+  background:
+    linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #fbf8f2 45%,
+      #f4e6c4 100%
+    );
 }
 
 .featured h2{
-  font-size:44px;
   margin-bottom:8px;
+  color:var(--blue);
+  font-size:44px;
+  line-height:1.3;
 }
 
-.featured>p{
-  font-size:18px;
-  color:#666;
+.featured > p{
   margin-bottom:38px;
+  color:var(--gray);
+  font-size:18px;
+  line-height:1.7;
 }
 
 .cards{
+  width:100%;
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:26px;
 }
 
 .card{
-  background:white;
-  border-radius:18px;
+  min-width:0;
   overflow:hidden;
+  display:block;
+  background:var(--white);
   color:var(--blue);
+  border-radius:18px;
   box-shadow:0 10px 25px rgba(0,0,0,.14);
-  transition:.3s;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
 }
 
 .card:hover{
   transform:translateY(-8px);
+  box-shadow:0 18px 36px rgba(0,0,0,.18);
 }
 
 .card img{
   width:100%;
   height:220px;
   object-fit:cover;
-  display:block;
 }
 
 .card h3{
-  font-size:28px;
   margin:18px 18px 8px;
+  color:var(--blue);
+  font-size:28px;
+  line-height:1.4;
   text-align:center;
+  overflow-wrap:anywhere;
 }
 
 .card span{
   display:block;
-  color:#666;
+  margin:0 18px 22px;
+  color:var(--gray);
   font-size:17px;
-  margin-bottom:22px;
+  line-height:1.6;
   text-align:center;
+  overflow-wrap:anywhere;
 }
 
 .more{
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   margin-top:38px;
-  border:2px solid var(--blue);
-  color:var(--blue);
   padding:15px 42px;
+  color:var(--blue);
+  border:2px solid var(--blue);
   border-radius:10px;
   font-size:20px;
-  font-weight:bold;
-  transition:.3s;
+  line-height:1.4;
+  font-weight:700;
+  transition:
+    background .25s ease,
+    color .25s ease,
+    transform .25s ease;
 }
 
 .more:hover{
   background:var(--blue);
-  color:white;
+  color:var(--white);
+  transform:translateY(-3px);
 }
+
+
+/* ==================================================
+   經文區
+================================================== */
 
 .verse{
-  background:white;
+  width:100%;
+  padding:20px 24px;
+  background:var(--white);
   color:var(--blue);
-  text-align:center;
-  padding:18px 20px;
-  font-size:18px;
   border-top:1px solid #e5e5e5;
+  font-size:18px;
+  line-height:1.8;
+  text-align:center;
 }
 
+
+/* ==================================================
+   Footer 網站底部聯絡資訊
+================================================== */
+
 footer{
-  background:var(--blue);
-  color:white;
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:28px;
+  width:100%;
   padding:45px 65px;
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:28px;
+  background:var(--blue);
+  color:var(--white);
   text-align:center;
+}
+
+footer > div{
+  min-width:0;
 }
 
 footer h3{
+  margin-bottom:12px;
   color:var(--gold);
   font-size:24px;
-  margin-bottom:12px;
+  line-height:1.4;
+  overflow-wrap:anywhere;
 }
 
 footer p{
+  color:var(--white);
+  font-size:18px;
+  line-height:1.8;
+  overflow-wrap:anywhere;
+}
+
+.footer-phone{
+  display:block;
+  margin-bottom:14px;
+  color:var(--white) !important;
+  font-size:30px;
+  line-height:1.4;
+  font-weight:700;
+  white-space:nowrap;
+}
+
+.footer-link{
+  display:inline-block;
+  color:var(--white);
   font-size:18px;
   line-height:1.7;
+  transition:color .25s ease;
+}
+
+.footer-link:hover{
+  color:var(--gold);
 }
 
 .call-now{
-  display:inline-block;
-  margin-top:15px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin-top:10px;
+  padding:12px 24px;
   background:var(--gold);
   color:var(--blue);
-  padding:12px 24px;
   border-radius:8px;
-  font-weight:bold;
+  font-size:18px;
+  line-height:1.4;
+  font-weight:700;
+  transition:
+    transform .25s ease,
+    background .25s ease;
 }
+
+.call-now:hover{
+  transform:translateY(-3px);
+  background:#e7c77e;
+}
+/* ==================================================
+   案件內頁 Hero
+================================================== */
+
 .case-hero{
+  width:100%;
   min-height:520px;
-  background-size:cover;
-  background-position:center;
-  display:flex;
-  align-items:center;
   padding:70px 80px;
   position:relative;
+  display:flex;
+  align-items:center;
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
 }
 
 .case-hero::before{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(
-    to right,
-    rgba(8,36,68,.88),
-    rgba(8,36,68,.45),
-    rgba(8,36,68,.1)
-  );
+  background:
+    linear-gradient(
+      to right,
+      rgba(8,36,68,.9) 0%,
+      rgba(8,36,68,.52) 48%,
+      rgba(8,36,68,.12) 100%
+    );
 }
 
 .case-hero .overlay{
-  position:relative;
-  color:white;
+  width:100%;
   max-width:760px;
+  position:relative;
+  z-index:1;
+  color:var(--white);
 }
 
 .case-tag{
   display:inline-block;
-  background:var(--gold2);
-  color:white;
+  margin-bottom:20px;
   padding:8px 18px;
+  background:var(--gold-dark);
+  color:var(--white);
   border-radius:30px;
   font-size:14px;
-  font-weight:bold;
-  margin-bottom:20px;
+  line-height:1.4;
+  font-weight:700;
 }
 
 .case-location{
+  margin-bottom:12px;
   color:var(--gold);
   font-size:40px;
+  line-height:1.35;
   font-weight:700;
-  margin-bottom:12px;
   letter-spacing:2px;
+  overflow-wrap:anywhere;
 }
 
 .jiuda-title,
 .case-hero h1{
+  margin:18px 0 25px;
+  color:var(--white);
   font-size:84px;
   line-height:1.08;
   font-weight:800;
   letter-spacing:1px;
-  margin:18px 0 25px;
   text-shadow:0 8px 25px rgba(0,0,0,.35);
+  overflow-wrap:anywhere;
 }
 
 .case-size{
-  font-size:32px;
-  color:white;
-  font-weight:bold;
   margin-bottom:30px;
+  color:var(--white);
+  font-size:32px;
+  line-height:1.5;
+  font-weight:700;
 }
 
-.case-hero a{
-  display:inline-block;
+.hero-call,
+.case-hero .hero-call{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 38px;
   background:var(--gold);
   color:var(--blue);
-  padding:18px 38px;
   border-radius:12px;
   font-size:22px;
-  font-weight:bold;
-  transition:.35s;
+  line-height:1.4;
+  font-weight:700;
   box-shadow:0 8px 25px rgba(216,180,108,.35);
+  transition:
+    transform .3s ease,
+    background .3s ease,
+    box-shadow .3s ease;
 }
 
-.case-hero a:hover{
-  transform:translateY(-4px) scale(1.03);
+.hero-call:hover,
+.case-hero .hero-call:hover{
+  transform:translateY(-4px) scale(1.02);
   background:#efc56d;
+  box-shadow:0 16px 35px rgba(0,0,0,.22);
 }
+
+
+/* ==================================================
+   九大工業城介紹區
+================================================== */
 
 .intro-section{
+  width:100%;
   max-width:1300px;
-  margin:auto;
+  margin:0 auto;
   padding:80px 40px;
+  background:var(--white);
   text-align:center;
-  background:#fff;
 }
 
-.intro-section span,
-.feature-section span,
-.info-section span,
-.map-text span{
-  color:var(--gold2);
-  font-weight:bold;
+.intro-section > span,
+.feature-section > span,
+.info-section > span,
+.map-text > span{
+  display:block;
+  color:var(--gold-dark);
+  font-size:15px;
+  line-height:1.4;
+  font-weight:700;
   letter-spacing:3px;
 }
 
@@ -404,24 +640,26 @@ footer p{
 .feature-section h2,
 .info-section h2,
 .map-text h2{
-  font-size:46px;
   margin:18px 0 28px;
   color:var(--blue);
+  font-size:46px;
+  line-height:1.35;
 }
 
-.intro-section p{
+.intro-section > p{
   max-width:900px;
-  margin:auto;
+  margin:0 auto;
+  color:#555;
   font-size:22px;
   line-height:2;
-  color:#555;
 }
 
 .intro-gallery{
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:30px;
+  width:100%;
   margin-top:50px;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:30px;
 }
 
 .intro-gallery img{
@@ -431,15 +669,24 @@ footer p{
   border-radius:20px;
   box-shadow:0 15px 35px rgba(0,0,0,.15);
   cursor:pointer;
-  transition:.4s;
+  transition:
+    transform .35s ease,
+    box-shadow .35s ease;
 }
 
 .intro-gallery img:hover{
   transform:scale(1.02);
+  box-shadow:0 22px 45px rgba(0,0,0,.2);
 }
+
+
+/* ==================================================
+   九大工業城特色與基本資料
+================================================== */
 
 .feature-section,
 .info-section{
+  width:100%;
   padding:70px;
   text-align:center;
 }
@@ -449,32 +696,38 @@ footer p{
 }
 
 .info-section{
-  background:white;
+  background:var(--white);
 }
 
 .feature-grid,
 .info-grid{
+  width:100%;
   display:grid;
   gap:22px;
 }
 
 .feature-grid{
-  grid-template-columns:repeat(3,1fr);
+  grid-template-columns:repeat(3,minmax(0,1fr));
 }
 
 .info-grid{
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
 }
 
 .feature-card,
 .info-card{
-  background:white;
+  min-width:0;
   padding:24px;
+  background:var(--white);
   border-radius:16px;
   box-shadow:0 10px 25px rgba(0,0,0,.08);
   font-size:20px;
-  font-weight:bold;
-  transition:.35s;
+  line-height:1.6;
+  font-weight:700;
+  overflow-wrap:anywhere;
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
 }
 
 .feature-card:hover,
@@ -484,189 +737,294 @@ footer p{
 }
 
 .info-card b{
-  color:var(--gold2);
+  display:block;
+  color:var(--gold-dark);
   font-size:20px;
+  line-height:1.5;
 }
 
 .info-card p{
   margin-top:8px;
+  color:var(--blue);
   font-size:20px;
+  line-height:1.7;
 }
 
+
+/* ==================================================
+   九大工業城地圖
+================================================== */
+
 .map-section{
+  width:100%;
   padding:70px;
-  background:white;
+  background:var(--white);
   text-align:center;
 }
 
 .map-text p{
-  font-size:20px;
   margin-bottom:35px;
+  color:var(--gray);
+  font-size:20px;
+  line-height:1.8;
+}
+
+.map-img{
+  width:100%;
 }
 
 .map-img img{
   width:100%;
   max-width:1100px;
+  height:auto;
+  margin:0 auto;
   border-radius:22px;
   box-shadow:0 18px 45px rgba(0,0,0,.16);
 }
+/* ==================================================
+   九大工業城底部聯絡區
+================================================== */
 
 .case-contact{
+  width:100%;
+  padding:80px 24px;
   background:var(--blue);
-  color:white;
+  color:var(--white);
   text-align:center;
-  padding:80px 20px;
 }
 
 .case-contact h2{
-  font-size:52px;
   margin-bottom:20px;
+  color:var(--white);
+  font-size:48px;
+  line-height:1.35;
 }
 
 .case-contact p{
-  font-size:22px;
-  margin-bottom:35px;
+  max-width:900px;
+  margin:0 auto 35px;
+  color:var(--white);
+  font-size:21px;
+  line-height:1.9;
 }
 
-.case-contact a{
-  display:inline-block;
+.contact-btn,
+.case-contact .contact-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 42px;
   background:var(--gold);
   color:var(--blue);
-  padding:18px 45px;
   border-radius:12px;
-  font-size:28px;
-  font-weight:bold;
+  font-size:26px;
+  line-height:1.4;
+  font-weight:700;
+  box-shadow:0 10px 28px rgba(216,180,108,.3);
+  transition:
+    transform .3s ease,
+    background .3s ease;
 }
+
+.contact-btn:hover,
+.case-contact .contact-btn:hover{
+  transform:translateY(-4px);
+  background:#efc56d;
+}
+
+
+/* ==================================================
+   圖片放大燈箱
+================================================== */
 
 .lightbox{
   display:none;
   position:fixed;
   inset:0;
-  background:rgba(0,0,0,.9);
-  justify-content:center;
-  align-items:center;
   z-index:9999;
+  align-items:center;
+  justify-content:center;
+  padding:30px;
+  background:rgba(0,0,0,.9);
+  cursor:zoom-out;
 }
 
 .lightbox img{
-  max-width:90%;
-  max-height:90%;
+  max-width:92%;
+  max-height:92vh;
   border-radius:15px;
+  box-shadow:0 20px 50px rgba(0,0,0,.4);
 }
 
+
+/* ==================================================
+   聯絡我們頁 Hero
+================================================== */
+
 .contact-hero{
+  width:100%;
   min-height:520px;
-  background-size:cover;
-  background-position:center;
-  display:flex;
-  align-items:center;
   padding:70px 80px;
   position:relative;
+  display:flex;
+  align-items:center;
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
 }
 
 .contact-hero::before{
   content:"";
   position:absolute;
   inset:0;
-  background:linear-gradient(to right,rgba(8,36,68,.9),rgba(8,36,68,.55),rgba(8,36,68,.15));
+  background:
+    linear-gradient(
+      to right,
+      rgba(8,36,68,.92) 0%,
+      rgba(8,36,68,.58) 52%,
+      rgba(8,36,68,.15) 100%
+    );
 }
 
-.contact-hero div{
-  position:relative;
+.contact-hero > div{
+  width:100%;
   max-width:780px;
-  color:white;
+  position:relative;
+  z-index:1;
+  color:var(--white);
 }
 
 .contact-hero span{
+  display:block;
   color:var(--gold);
-  font-weight:bold;
+  font-size:16px;
+  font-weight:700;
   letter-spacing:3px;
 }
 
 .contact-hero h1{
-  font-size:72px;
   margin:18px 0;
+  color:var(--white);
+  font-size:72px;
+  line-height:1.15;
 }
 
 .contact-hero p{
-  font-size:26px;
   margin-bottom:35px;
+  color:var(--white);
+  font-size:26px;
+  line-height:1.7;
 }
 
 .contact-hero a{
-  display:inline-block;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:18px 42px;
   background:var(--gold);
   color:var(--blue);
-  padding:18px 42px;
   border-radius:12px;
   font-size:24px;
-  font-weight:bold;
+  line-height:1.4;
+  font-weight:700;
+  transition:
+    transform .3s ease,
+    background .3s ease;
 }
+
+.contact-hero a:hover{
+  transform:translateY(-4px);
+  background:#efc56d;
+}
+
+
+/* ==================================================
+   聯絡資訊卡片
+================================================== */
 
 .contact-info,
 .contact-process{
+  width:100%;
   padding:80px 70px;
+  background:var(--white);
   text-align:center;
-  background:white;
 }
 
 .contact-info{
-  background:radial-gradient(circle at top,#fff8ea 0%,#ffffff 60%);
+  background:
+    radial-gradient(
+      circle at top,
+      #fff8ea 0%,
+      #ffffff 60%
+    );
 }
 
 .contact-info h2,
 .contact-process h2{
-  font-size:44px;
   margin-bottom:38px;
+  color:var(--blue);
+  font-size:44px;
+  line-height:1.35;
 }
 
 .contact-cards,
 .process-grid{
+  width:100%;
   display:grid;
-  grid-template-columns:repeat(4,1fr);
+  grid-template-columns:repeat(4,minmax(0,1fr));
   gap:24px;
 }
 
 .contact-cards div,
 .process-grid div{
+  min-width:0;
   padding:32px 24px;
   border-radius:18px;
   box-shadow:0 12px 28px rgba(0,0,0,.08);
+  overflow-wrap:anywhere;
 }
 
 .contact-cards div{
-  background:white;
+  background:var(--white);
 }
 
 .process-grid div{
   background:var(--blue);
-  color:white;
+  color:var(--white);
 }
 
 .contact-cards b,
 .process-grid strong{
-  color:var(--gold2);
+  display:block;
+  color:var(--gold-dark);
   font-size:22px;
+  line-height:1.5;
 }
 
 .process-grid strong{
-  display:block;
   font-size:38px;
   margin-bottom:12px;
 }
 
 .contact-cards p,
 .process-grid p{
-  font-size:22px;
   margin-top:12px;
+  font-size:21px;
+  line-height:1.7;
 }
 
+
+/* ==================================================
+   關於磐石區塊
+================================================== */
+
 .contact-about{
+  width:100%;
+  padding:80px 70px;
   display:grid;
   grid-template-columns:.8fr 1.2fr;
   gap:55px;
   align-items:center;
-  padding:80px 70px;
   background:#f7f2e8;
 }
 
@@ -676,27 +1034,32 @@ footer p{
 
 .contact-logo img{
   width:260px;
-  background:white;
+  margin:0 auto;
   padding:18px;
+  background:var(--white);
   border-radius:24px;
   box-shadow:0 18px 45px rgba(0,0,0,.16);
 }
 
 .contact-about span{
-  color:var(--gold2);
-  font-weight:bold;
+  display:block;
+  color:var(--gold-dark);
+  font-size:16px;
+  font-weight:700;
   letter-spacing:3px;
 }
 
 .contact-about h2{
-  font-size:42px;
   margin:18px 0;
+  color:var(--blue);
+  font-size:42px;
+  line-height:1.4;
 }
 
 .contact-about p{
+  color:var(--text);
   font-size:22px;
   line-height:1.9;
-  color:#333;
 }
 
 .about-action{
@@ -705,76 +1068,103 @@ footer p{
 
 .about-call-title{
   display:block;
-  color:var(--gold2);
-  font-size:18px;
-  letter-spacing:3px;
   margin-bottom:18px;
-  font-weight:bold;
+  color:var(--gold-dark);
+  font-size:18px;
+  line-height:1.5;
+  font-weight:700;
+  letter-spacing:3px;
 }
 
 .about-action a{
-  display:inline-block;
-  background:linear-gradient(135deg,#f0d28c,#ddb55b);
-  color:var(--blue);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
   padding:20px 48px;
+  background:
+    linear-gradient(
+      135deg,
+      #f0d28c,
+      #ddb55b
+    );
+  color:var(--blue);
   border-radius:14px;
-  font-size:30px;
-  font-weight:bold;
+  font-size:28px;
+  line-height:1.4;
+  font-weight:700;
   box-shadow:0 15px 40px rgba(216,180,108,.35);
+  transition:
+    transform .3s ease,
+    box-shadow .3s ease;
+}
+
+.about-action a:hover{
+  transform:translateY(-4px);
+  box-shadow:0 20px 45px rgba(0,0,0,.2);
 }
 
 .about-action small{
   display:block;
   margin-top:18px;
-  color:#666;
+  color:var(--gray);
   font-size:17px;
+  line-height:1.6;
 }
+/* ==================================================
+   浮動聯絡按鈕
+================================================== */
+
 .float-contact{
   position:fixed;
   right:24px;
   bottom:24px;
+  z-index:9999;
   display:flex;
   flex-direction:column;
   gap:12px;
-  z-index:9999;
 }
 
 .float-contact a{
   width:54px;
   height:54px;
-  border-radius:50px;
   display:flex;
   align-items:center;
   justify-content:center;
   gap:10px;
-  color:white;
-  font-weight:bold;
   overflow:hidden;
+  color:var(--white);
+  border-radius:50px;
   box-shadow:0 10px 25px rgba(0,0,0,.25);
-  transition:.35s;
+  font-weight:700;
+  transition:
+    width .3s ease,
+    transform .3s ease;
 }
 
 .float-contact span{
-  font-size:24px;
   min-width:54px;
+  font-size:24px;
   text-align:center;
 }
 
 .float-contact b{
-  white-space:nowrap;
-  opacity:0;
   width:0;
-  transition:.35s;
+  opacity:0;
+  white-space:nowrap;
+  transition:
+    width .3s ease,
+    opacity .3s ease;
 }
 
 .float-contact a:hover{
   width:170px;
   justify-content:flex-start;
+  transform:translateY(-3px);
 }
 
 .float-contact a:hover b{
-  opacity:1;
   width:auto;
+  opacity:1;
 }
 
 .float-line{
@@ -787,66 +1177,145 @@ footer p{
 }
 
 .float-fb{
-  background:#1877F2;
+  background:#1877f2;
 }
 
 .float-top{
   background:var(--blue);
 }
 
-@media(max-width:768px){
+
+/* ==================================================
+   平板版
+================================================== */
+
+@media(max-width:1100px){
 
   header{
-    height:auto;
+    padding:10px 28px;
+    gap:18px;
+  }
+
+  nav{
+    gap:20px;
+  }
+
+  nav a{
+    font-size:16px;
+  }
+
+  .top-phone{
+    padding:12px 18px;
+    font-size:18px;
+  }
+
+  .hero{
+    padding:60px 40px;
+  }
+
+  .hero-text h2{
+    font-size:48px;
+  }
+
+  .services{
+    padding:0 25px;
+  }
+
+  .cards{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  footer{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .feature-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .info-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+  .contact-cards,
+  .process-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+
+}
+
+
+/* ==================================================
+   手機版
+================================================== */
+
+@media(max-width:768px){
+
+  /* ===== Header ===== */
+
+  header{
+    min-height:auto;
     padding:14px 18px 18px;
     flex-direction:column;
+    justify-content:center;
     gap:14px;
   }
 
   .brand{
     width:100%;
     justify-content:center;
-    gap:12px;
   }
 
   .brand img{
-    width:70px;
-    height:70px;
+    width:68px;
+    height:68px;
   }
 
   .brand h1{
-    font-size:30px;
+    font-size:29px;
   }
 
   .brand p{
-    font-size:14px;
+    font-size:13px;
     letter-spacing:3px;
   }
 
   nav{
     width:100%;
-    display:flex;
     flex-wrap:wrap;
-    justify-content:center;
-    gap:10px 18px;
+    gap:10px 16px;
   }
 
   nav a{
     font-size:15px;
-    white-space:nowrap;
+    line-height:1.5;
+  }
+
+  nav a.active{
+    padding-bottom:3px;
   }
 
   .top-phone{
     width:100%;
-    text-align:center;
+    padding:13px 12px;
     font-size:20px;
-    padding:12px 0;
   }
 
+
+  /* ===== 首頁 Hero ===== */
+
   .hero{
-    height:auto;
-    padding:75px 22px 55px;
+    min-height:auto;
+    padding:62px 22px 52px;
     background-position:center;
+  }
+
+  .hero-text{
+    max-width:100%;
+  }
+
+  .hero-text > span{
+    font-size:17px;
   }
 
   .hero-text h2{
@@ -854,24 +1323,29 @@ footer p{
     line-height:1.25;
   }
 
-  .hero-text p{
+  .hero-text > p{
     font-size:18px;
-    line-height:1.7;
+    line-height:1.75;
   }
 
   .hero-buttons{
     flex-direction:column;
-    gap:14px;
+    gap:12px;
   }
 
   .hero-buttons a{
     width:100%;
-    text-align:center;
+    min-width:0;
+    padding:15px 18px;
+    font-size:18px;
   }
 
+
+  /* ===== 四大分類 ===== */
+
   .services{
-    grid-template-columns:1fr;
     padding:0;
+    grid-template-columns:1fr;
   }
 
   .services a{
@@ -880,12 +1354,16 @@ footer p{
     border-bottom:1px solid rgba(255,255,255,.15);
   }
 
-  .services strong,
-  .services span{
-    writing-mode:horizontal-tb;
-    white-space:normal;
-    text-align:center;
+  .services strong{
+    font-size:24px;
   }
+
+  .services span{
+    font-size:16px;
+  }
+
+
+  /* ===== 推薦案場 ===== */
 
   .featured{
     padding:50px 22px;
@@ -895,29 +1373,81 @@ footer p{
     font-size:34px;
   }
 
+  .featured > p{
+    font-size:17px;
+  }
+
   .cards{
     grid-template-columns:1fr;
-    gap:26px;
+    gap:24px;
   }
 
   .card img{
     height:220px;
   }
 
+  .card h3{
+    font-size:27px;
+  }
+
+  .card span{
+    font-size:17px;
+  }
+
+  .more{
+    width:100%;
+    padding:14px 20px;
+    font-size:18px;
+  }
+
+
+  /* ===== 經文 ===== */
+
+  .verse{
+    padding:18px 20px;
+    font-size:16px;
+  }
+
+
+  /* ===== Footer ===== */
+
   footer{
+    padding:35px 20px;
     grid-template-columns:1fr;
-    padding:35px 22px;
+    gap:16px;
   }
 
   footer > div{
-    background:rgba(255,255,255,.08);
+    padding:20px 16px;
+    background:rgba(255,255,255,.07);
     border-radius:16px;
-    padding:18px 16px;
+    min-width:0;
   }
+
+  footer h3{
+    font-size:22px;
+  }
+
+  footer p,
+  .footer-link{
+    font-size:17px;
+    writing-mode:horizontal-tb;
+    overflow-wrap:anywhere;
+  }
+
+  .footer-phone{
+    font-size:28px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+
+
+  /* ===== 九大工業城 Hero ===== */
 
   .case-hero{
     min-height:auto;
-    padding:55px 24px 65px;
+    padding:48px 22px 58px;
+    align-items:center;
     background-position:center;
   }
 
@@ -925,32 +1455,43 @@ footer p{
     max-width:100%;
   }
 
+  .case-tag{
+    margin-bottom:16px;
+  }
+
   .case-location{
-    font-size:28px;
-    line-height:1.35;
-    margin-bottom:18px;
+    margin-bottom:14px;
+    font-size:23px;
+    line-height:1.45;
+    letter-spacing:1px;
   }
 
   .jiuda-title,
   .case-hero h1{
-    font-size:56px;
-    line-height:1.1;
+    margin:12px 0 18px;
+    font-size:47px;
+    line-height:1.12;
+    letter-spacing:0;
   }
 
   .case-size{
-    font-size:26px;
-    margin-bottom:30px;
+    margin-bottom:26px;
+    font-size:22px;
+    line-height:1.5;
   }
 
-  .case-hero a{
+  .hero-call,
+  .case-hero .hero-call{
     width:100%;
-    text-align:center;
-    font-size:22px;
-    padding:18px 20px;
+    padding:16px 14px;
+    font-size:20px;
   }
+
+
+  /* ===== 九大介紹 ===== */
 
   .intro-section{
-    padding:55px 22px;
+    padding:52px 22px;
   }
 
   .intro-section h2,
@@ -958,80 +1499,132 @@ footer p{
   .info-section h2,
   .map-text h2{
     font-size:32px;
-    line-height:1.35;
+    line-height:1.4;
   }
 
-  .intro-section p{
+  .intro-section > p{
     font-size:18px;
-    line-height:1.8;
+    line-height:1.85;
   }
 
   .intro-gallery{
+    margin-top:34px;
     grid-template-columns:1fr;
-    gap:22px;
+    gap:20px;
   }
 
   .intro-gallery img{
     height:240px;
   }
 
+
+  /* ===== 特色與基本資料 ===== */
+
   .feature-section,
   .info-section,
   .map-section{
-    padding:55px 22px;
+    padding:52px 22px;
   }
 
   .feature-grid,
-  .info-grid,
+  .info-grid{
+    grid-template-columns:1fr;
+    gap:16px;
+  }
+
+  .feature-card,
+  .info-card{
+    padding:20px 18px;
+    font-size:18px;
+  }
+
+  .info-card b,
+  .info-card p{
+    font-size:18px;
+  }
+
+
+  /* ===== 地圖 ===== */
+
+  .map-text p{
+    font-size:17px;
+    line-height:1.75;
+  }
+
+  .map-img img{
+    width:100%;
+    height:auto;
+    border-radius:14px;
+  }
+
+
+  /* ===== 九大聯絡區 ===== */
+
+  .case-contact{
+    padding:60px 22px;
+  }
+
+  .case-contact h2{
+    font-size:35px;
+  }
+
+  .case-contact p{
+    font-size:18px;
+    line-height:1.8;
+  }
+
+  .contact-btn,
+  .case-contact .contact-btn{
+    width:100%;
+    padding:17px 14px;
+    font-size:22px;
+  }
+
+
+  /* ===== 聯絡我們頁 ===== */
+
+  .contact-hero{
+    min-height:auto;
+    padding:70px 22px;
+  }
+
+  .contact-hero h1{
+    font-size:44px;
+  }
+
+  .contact-hero p{
+    font-size:19px;
+  }
+
+  .contact-hero a{
+    width:100%;
+    padding:16px 18px;
+    font-size:21px;
+  }
+
+  .contact-info,
+  .contact-process,
+  .contact-about{
+    padding:52px 22px;
+  }
+
+  .contact-info h2,
+  .contact-process h2{
+    font-size:34px;
+  }
+
   .contact-cards,
   .process-grid,
   .contact-about{
     grid-template-columns:1fr;
   }
 
-  .map-img img{
-    width:100%;
-    height:auto;
-  }
-
-  .case-contact{
-    padding:65px 22px;
-  }
-
-  .case-contact h2{
-    font-size:36px;
-  }
-
-  .case-contact p{
-    font-size:18px;
-  }
-
-  .case-contact a{
-    font-size:24px;
-    width:100%;
-  }
-
-  .contact-hero{
-    min-height:auto;
-    padding:80px 24px;
-  }
-
-  .contact-hero h1{
-    font-size:46px;
-  }
-
-  .contact-hero p{
-    font-size:20px;
-  }
-
-  .contact-info,
-  .contact-about,
-  .contact-process{
-    padding:55px 24px;
+  .contact-about{
+    gap:34px;
   }
 
   .contact-logo img{
-    width:200px;
+    width:190px;
   }
 
   .contact-about h2{
@@ -1040,18 +1633,21 @@ footer p{
 
   .contact-about p{
     font-size:18px;
+    line-height:1.8;
   }
 
   .about-action a{
     width:100%;
-    text-align:center;
-    font-size:24px;
-    padding:18px 20px;
+    padding:17px 16px;
+    font-size:23px;
   }
 
+
+  /* ===== 浮動按鈕 ===== */
+
   .float-contact{
-    right:14px;
-    bottom:14px;
+    right:12px;
+    bottom:12px;
     gap:8px;
   }
 
@@ -1061,71 +1657,63 @@ footer p{
   }
 
   .float-contact span{
-    font-size:21px;
     min-width:48px;
+    font-size:21px;
+  }
+
+  .float-contact b{
+    display:none;
   }
 
   .float-contact a:hover{
     width:48px;
   }
 
-  .float-contact b{
-    display:none;
-  }
 }
-/* ===== 手機直式：九大工業城強制修正 ===== */
-@media(max-width:480px){
 
-  .case-hero{
-    display:flex !important;
-    align-items:center !important;
-    min-height:auto !important;
-    height:auto !important;
-    padding:45px 20px 55px !important;
+
+/* ==================================================
+   超小型手機
+================================================== */
+
+@media(max-width:420px){
+
+  .brand h1{
+    font-size:27px;
   }
 
-  .case-hero .overlay{
-    width:100% !important;
-    max-width:100% !important;
+  nav{
+    gap:8px 12px;
+  }
+
+  nav a{
+    font-size:14px;
+  }
+
+  .hero-text h2{
+    font-size:34px;
+  }
+
+  .jiuda-title,
+  .case-hero h1{
+    font-size:42px;
   }
 
   .case-location{
-    font-size:22px !important;
-    line-height:1.4 !important;
-    margin-bottom:14px !important;
+    font-size:21px;
   }
 
-  .jiuda-title{
-    font-size:46px !important;
-    line-height:1.15 !important;
-    letter-spacing:1px !important;
-    margin:14px 0 18px !important;
+  .footer-phone{
+    font-size:25px;
   }
 
-  .case-size{
-    font-size:22px !important;
-    line-height:1.4 !important;
-    margin-bottom:26px !important;
-  }
-
-  .case-hero a{
-    width:100% !important;
-    font-size:20px !important;
-    padding:16px 12px !important;
-  }
-
-  .intro-gallery{
-    grid-template-columns:1fr !important;
-  }
-
-  .feature-grid,
-  .info-grid{
-    grid-template-columns:1fr !important;
-  }
 }
-/* Footer 電話白色 */
-#contact p{
-    color:#ffffff !important;
-    font-size:48px;
-    font-weight:700;
+.case-summary{
+    max-width:1200px;
+    margin:40px auto 80px;
+    padding:0 30px;
+    text-align:center;
+    font-size:20px;
+    line-height:1.8;
+    color:#555;
 }
